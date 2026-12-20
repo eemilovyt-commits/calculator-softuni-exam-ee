@@ -20,7 +20,7 @@ function drawChart(container, rows, text, language) {
   const width = container.clientWidth;
   const height = container.clientHeight;
   const left = 44;
-  const right = 30;
+  const right = 50;
   const bottom = 36;
   const plotWidth = width - left - right;
   const plotHeight = height - bottom;
@@ -100,6 +100,7 @@ function drawChart(container, rows, text, language) {
       svg.append(
         createSvg('line', { class: 'tick', x1: left - 5, x2: left, y1: centerY, y2: centerY }),
         createSvg('text', { x: left - 8, y: centerY + 4, 'text-anchor': 'end' }, row.month),
+        createSvg('text', { x: toX(row.prospects) + 6, y: centerY + 4 }, compact.format(row.prospects)),
       );
     }
   });
