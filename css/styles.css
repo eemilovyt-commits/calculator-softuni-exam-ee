@@ -235,3 +235,5 @@ input[type="range"]::-moz-range-thumb {
 .legend .prospects::before { color: var(--prospects); }
 .legend .leads::before { color: var(--leads); }
 .legend .customers::before { color: var(--customers); }
+
+.month-count { grid-column: 1 / -1; padding: 10px; border-radius: 6px; background: var(--track); text-align: center; }
