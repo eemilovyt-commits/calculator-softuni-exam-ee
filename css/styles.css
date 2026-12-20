@@ -220,4 +220,12 @@ input[type="range"]::-moz-range-thumb {
 @media (max-width: 860px) {
   body { padding: 16px; }
   .app, .results { grid-template-columns: minmax(0, 1fr); }
+
+  /* Two fields per row, so the results are closer to the top */
+  .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .error { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+  .settings { grid-template-columns: minmax(0, 1fr); }
 }
