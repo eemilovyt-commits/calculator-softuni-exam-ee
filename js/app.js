@@ -53,6 +53,7 @@ function update() {
 
   const rows = splitByMonth(funnel, countMonths(start, end));
   drawChart(get('chart'), rows, text, language);
+  get('month-count').textContent = rows.length;
 }
 
 document.addEventListener('input', update);
