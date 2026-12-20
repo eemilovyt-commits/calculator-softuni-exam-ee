@@ -229,3 +229,9 @@ input[type="range"]::-moz-range-thumb {
 @media (max-width: 520px) {
   .settings { grid-template-columns: minmax(0, 1fr); }
 }
+
+.legend { display: flex; justify-content: center; gap: 20px; font-size: 13px; }
+.legend span::before { content: "■ "; font-size: 18px; }
+.legend .prospects::before { color: var(--prospects); }
+.legend .leads::before { color: var(--leads); }
+.legend .customers::before { color: var(--customers); }
