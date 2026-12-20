@@ -6,10 +6,26 @@ function roundUp(number) {
   return Math.ceil(number - 1e-9);
 }
 
+// Formula 01: customers = revenue / average order value
+function calculateCustomers(revenue, orderValue) {
+  return roundUp(revenue / orderValue);
+}
+
+// Formula 02: leads = customers * 100 / lead response rate (in %)
+function calculateLeads(customers, leadRate) {
+  return roundUp(customers * 100 / leadRate);
+}
+
+// Formula 03: prospects = leads * 100 / prospect response rate (in %)
+function calculateProspects(leads, prospectRate) {
+  return roundUp(leads * 100 / prospectRate);
+}
+
+// Each formula uses the result of the one before it.
 function calculateFunnel(revenue, orderValue, leadRate, prospectRate) {
-  const customers = roundUp(revenue / orderValue);        // Formula 01
-  const leads = roundUp(customers * 100 / leadRate);      // Formula 02
-  const prospects = roundUp(leads * 100 / prospectRate);  // Formula 03
+  const customers = calculateCustomers(revenue, orderValue);
+  const leads = calculateLeads(customers, leadRate);
+  const prospects = calculateProspects(leads, prospectRate);
 
   return { customers, leads, prospects };
 }
